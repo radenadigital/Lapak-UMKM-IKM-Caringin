@@ -1,0 +1,8 @@
+{
+  "name": "Lapak UMKM/IKM Caringin",
+  "description": "Lapak UMKM/IKM Caringin — marketplace pelaku UMKM dan IKM Caringin dengan aturan maks. 3 foto/kolase, prioritas COD, interaksi komunitas, verifikasi Anggota UMKM, dan tombol WA admin.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

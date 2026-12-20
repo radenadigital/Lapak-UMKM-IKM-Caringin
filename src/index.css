@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-forest-canvas: #073b68;
+  --color-forest-surface: #0a4b80;
+  --color-forest-muted: #0e5a94;
+  --color-forest-line: #1f75b5;
+  --color-ivory-ink: #f8fbff;
+  --color-sage-muted: #cbe5fa;
+  --color-gold-brand: #d4af37;
+  --color-gold-hover: #e2c158;
+  --color-gold-ink: #8c6b14;
+  --color-light-canvas: #eff6fc;
+  --color-light-line: #c6dcef;
+  --color-dark-ink: #0b2942;
+  --color-muted-ink: #446b8c;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+    color-scheme: light;
+  }
+
+  body {
+    background-color: #eff6fc;
+    color: #0b2942;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  ::selection {
+    background-color: rgba(212, 175, 55, 0.35);
+    color: #073b68;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.hero-forest-bg {
+  background-color: #0a4b80;
+  background-image:
+    radial-gradient(ellipse 80% 60% at 14% 0%, rgba(212, 175, 55, 0.28), transparent 55%),
+    radial-gradient(ellipse 75% 65% at 88% 15%, rgba(56, 189, 248, 0.42), transparent 62%),
+    linear-gradient(135deg, #073b68 0%, #0b5ea8 55%, #1d86cc 100%);
+}
+
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
