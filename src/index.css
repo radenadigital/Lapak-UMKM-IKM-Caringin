@@ -48,11 +48,8 @@
 }
 
 .hero-forest-bg {
-  background-color: #0a4b80;
-  background-image:
-    radial-gradient(ellipse 80% 60% at 14% 0%, rgba(212, 175, 55, 0.28), transparent 55%),
-    radial-gradient(ellipse 75% 65% at 88% 15%, rgba(56, 189, 248, 0.42), transparent 62%),
-    linear-gradient(135deg, #073b68 0%, #0b5ea8 55%, #1d86cc 100%);
+  background-color: #0369a1;
+  background-image: none;
 }
 
 .pb-safe {

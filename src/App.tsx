@@ -12,6 +12,7 @@ import {
 } from 'firebase/firestore';
 import {
   BadgeCheck,
+  FileText,
   LogOut,
   MessageCircle,
   MessageSquare,
@@ -27,6 +28,7 @@ import { AdminPanel } from './components/AdminPanel';
 import { AlumniDirectory } from './components/AlumniDirectory';
 import { CommunityHub } from './components/CommunityHub';
 import { CreateListingModal } from './components/CreateListingModal';
+import { DisclaimerModal } from './components/DisclaimerModal';
 import { FloatingAdminWA, type AdminWaPreset } from './components/FloatingAdminWA';
 import { ListingCard } from './components/ListingCard';
 import { ListingDetailModal } from './components/ListingDetailModal';
@@ -87,6 +89,7 @@ export default function App() {
   const [showOrdersDrawer, setShowOrdersDrawer] = useState(false);
   const [showAdminWaModal, setShowAdminWaModal] = useState(false);
   const [adminWaPreset, setAdminWaPreset] = useState<AdminWaPreset | null>(null);
+  const [showDisclaimer, setShowDisclaimer] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
 
   const openAdminWa = useCallback((preset?: AdminWaPreset) => {
@@ -405,18 +408,18 @@ export default function App() {
       <main className="flex-1 bg-[#EFF6FC]">
         {activeTab === 'lapak' && (
           <>
-            {/* Green Forest Hero Split */}
-            <div className="hero-forest-bg text-[#F8FBFF] border-b border-[#D4AF37]/25">
+            {/* Solid Blue Sky Hero Split */}
+            <div className="hero-forest-bg text-white border-b border-[#D4AF37]/40">
               <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-6 sm:pt-10 pb-8 sm:pb-10">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
                   <div className="lg:col-span-6 flex flex-col justify-center">
-                    <p className="text-xs font-semibold text-[#E2C158] tracking-wide">
+                    <p className="text-xs font-semibold text-[#FDE68A] tracking-wide">
                       Kecamatan Caringin · Kab. Bogor
                     </p>
-                    <h1 className="mt-2.5 font-display text-[clamp(2rem,4vw,3.15rem)] font-bold text-[#F8FBFF] leading-[1.12] tracking-tight [text-wrap:balance]">
+                    <h1 className="mt-2.5 font-display text-[clamp(2rem,4vw,3.15rem)] font-bold text-white leading-[1.12] tracking-tight [text-wrap:balance]">
                       Lapak UMKM/IKM Caringin yang Rapi, Aman, dan Mengutamakan COD.
                     </h1>
-                    <p className="mt-4 text-[15px] sm:text-base text-[#CBE5FA] leading-relaxed max-w-xl">
+                    <p className="mt-4 text-[15px] sm:text-base text-[#F0F9FF] leading-relaxed max-w-xl">
                       {settings.groupTagline} Tidak lagi tertumpuk di chat grup WhatsApp — temukan produk lokal Caringin, hubungi penjual langsung, dan bayar setelah barang sampai.
                     </p>
 
@@ -831,6 +834,19 @@ export default function App() {
                       </div>
                     </button>
                   )}
+                  <button
+                    type="button"
+                    onClick={() => setShowDisclaimer(true)}
+                    className="flex items-center gap-3 p-4 rounded-2xl bg-white border border-[#C6DCEF] text-left hover:border-[#0B5EA8] transition-colors"
+                  >
+                    <div className="w-10 h-10 rounded-xl bg-[#EAF3FB] text-[#0B5EA8] flex items-center justify-center shrink-0">
+                      <FileText className="w-5 h-5" />
+                    </div>
+                    <div>
+                      <p className="font-display text-sm font-semibold text-[#0B2942]">Disclaimer &amp; Ketentuan</p>
+                      <p className="text-xs text-[#446B8C]">Aturan transaksi, konten &amp; privasi</p>
+                    </div>
+                  </button>
                 </div>
 
                 {/* Android PWA Install Card */}
@@ -870,6 +886,16 @@ export default function App() {
           </div>
 
           <div className="pt-4 border-t border-[#1668A3] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] sm:text-xs">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+              <button
+                type="button"
+                onClick={() => setShowDisclaimer(true)}
+                className="inline-flex items-center gap-1.5 font-semibold text-[#F8FBFF] hover:text-[#E2C158] underline underline-offset-2 transition-colors"
+              >
+                <FileText className="w-3.5 h-3.5 text-[#D4AF37]" />
+                Disclaimer &amp; Ketentuan Penggunaan
+              </button>
+            </div>
             <p>
               Powered By{' '}
               <a
@@ -1029,6 +1055,12 @@ export default function App() {
             setEditingListing(item);
             setShowCreateModal(true);
           }}
+        />
+      )}
+      {showDisclaimer && (
+        <DisclaimerModal
+          onClose={() => setShowDisclaimer(false)}
+          onOpenAdminWa={openAdminWa}
         />
       )}
     </div>
